@@ -4,14 +4,17 @@ import type React from "react"
 import { useState } from "react"
 import { motion } from "framer-motion"
 import { Search, ShoppingCart, Menu, X } from "lucide-react"
-import { useAuth } from "../../contexts/AuthContext"
+// import { useAuth } from "../../contexts/AuthContext"
 import { useCart } from "../../contexts/CartContext"
 import Button from "../common/Button"
 
 const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
-  const { user, isAuthenticated } = useAuth()
+
+  const isAuthenticated = false
+  const user = null
+
   const { itemCount, toggleCart } = useCart()
 
   const navItems = [
